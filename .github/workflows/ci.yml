@@ -17,7 +17,9 @@ permissions:
 jobs:
   standalone:
     name: standalone · py${{ matrix.python }}
-    runs-on: ubuntu-latest
+    # Python 3.9 has no actions/python-versions build for Ubuntu 26.04 (ubuntu-latest);
+    # 24.04 still publishes the 3.9 x64 archive.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
