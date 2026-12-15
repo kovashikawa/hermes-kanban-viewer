@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+
+# Never commit a real board or its WAL
+*.db
+*.db-wal
+*.db-shm

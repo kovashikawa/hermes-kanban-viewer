@@ -1,0 +1,75 @@
+name: ci
+
+# Two independent gates:
+#   standalone  - the stdlib server and engine tests, across the Python range the README promises.
+#   plugin      - the same `hermes plugins validate` the NousResearch catalog runs at admission,
+#                 plus the FastAPI route tests against current Hermes core and an ESM parse of plugin.js.
+# Both are read-only: no secrets, contents: read, no publishing steps.
+on:
+  push:
+    branches: [main, feat/kanban-viewer-ui]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    name: standalone · py${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Server and engine tests
+        run: python -m unittest discover -s tests -v
+
+  plugin:
+    name: plugin · validate against Hermes core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: viewer
+      # The plugin imports Hermes core the way an installed plugin does, so test against a real checkout.
+      - uses: actions/checkout@v4
+        with:
+          repository: NousResearch/hermes-agent
+          path: hermes-agent
+      # Hermes core declares requires-python >=3.11,<3.15; 3.14 is what the official plugin CI uses.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install hermes-agent
+        shell: bash
+        # Through uv with core's [tool.uv] override-dependencies, the way Hermes installs itself.
+        run: |
+          python -m pip install uv
+          python -c 'import sys,tomllib; print("\n".join(tomllib.load(open(sys.argv[1], "rb")).get("tool", {}).get("uv", {}).get("override-dependencies", [])))' hermes-agent/pyproject.toml > "$RUNNER_TEMP/core-overrides.txt"
+          pyexe=$(python -c 'import sys; print(sys.executable)')
+          python -m uv pip install --python "$pyexe" --override "$RUNNER_TEMP/core-overrides.txt" -e ./hermes-agent
+      - name: hermes plugins validate
+        shell: bash
+        env:
+          HERMES_HOME: ${{ runner.temp }}/hermes-home
+          PYTHONPATH: ${{ github.workspace }}/hermes-agent
+        run: python -m hermes_cli.main plugins validate viewer/plugin
+      - name: Plugin API tests
+        working-directory: viewer
+        env:
+          HERMES_HOME: ${{ runner.temp }}/hermes-home
+          PYTHONPATH: ${{ github.workspace }}/hermes-agent
+        run: python -m unittest discover -s tests -p test_plugin_api.py -v
+      - name: Desktop half parses as ESM
+        run: |
+          cp viewer/plugin/desktop/plugin.js "$RUNNER_TEMP/plugin.mjs"
+          node --check "$RUNNER_TEMP/plugin.mjs"
