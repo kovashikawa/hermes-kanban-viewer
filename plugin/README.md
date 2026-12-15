@@ -4,14 +4,7 @@ A read-only, native Hermes Desktop view of a Hermes Kanban board. One package sh
 
 ## What it shows
 
-- **Overview**: ticket counts, status composition, active runs, blocked and review items, recent activity.
-- **Board**: workflow columns with clickable cards.
-- **Tickets**: search, status and assignee filters, sorting, and a detail drawer.
-- **Dependencies**: parent to child links and unlinked tickets; each node opens the ticket drawer.
-- **Agents**: per-profile task counts by stage, run totals, and open tickets.
-- **Activity**: recent events, filterable by kind.
-
-The ticket drawer shows description, properties, result, dependencies, runs, comments, attachment metadata, and event history. It has no edit, move, comment, create, delete, or upload controls.
+The six views and the ticket drawer are listed in the root README's [Views table](../README.md#views). None of them expose edit, move, comment, create, delete, or upload controls.
 
 ## Layout
 
@@ -31,7 +24,16 @@ plugin/
 
 The backend half must live on each gateway whose board you want to read. The Desktop half lives once on the machine running Hermes Desktop. The page uses `ctx.rest`, so it always calls the gateway of the active connection, whether that is local, SSH, or another server.
 
-### Local development install
+### From GitHub
+
+```bash
+hermes plugins install kovashikawa/hermes-kanban-viewer/plugin
+hermes plugins enable kanban-viewer
+```
+
+Hermes Desktop scans `$HERMES_HOME/plugins/kanban-viewer/desktop/plugin.js` and loads the page within a few seconds. If it does not appear, run **Reload desktop plugins** from the command palette.
+
+### Local development
 
 From the repository root:
 
