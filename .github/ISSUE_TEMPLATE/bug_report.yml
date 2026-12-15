@@ -1,0 +1,55 @@
+name: Bug report
+description: Something renders wrong, fails to load, or misreports the board.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the bug is a way to write to the database through the viewer, do not file it here. See SECURITY.md.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - Hermes Desktop plugin
+        - Standalone localhost server
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: hermes-version
+    attributes:
+      label: Hermes version
+      description: Output of `hermes --version`. Leave blank for the standalone server without Hermes.
+      placeholder: Hermes Agent v1.0.0 (2026.9.24)
+  - type: input
+    id: platform
+    attributes:
+      label: OS and Python
+      placeholder: macOS 26.6, Python 3.12.4
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Prefer a fixture board (`python3 tests/fixture.py /tmp/demo.db`) over a real one. Do not attach a real `kanban.db`.
+      placeholder: |
+        1. python3 tests/fixture.py /tmp/demo.db
+        2. python3 kanban_viewer.py --db /tmp/demo.db
+        3. Open Dependencies view, click ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or console output
+      description: Server output with `--verbose`, or the Desktop plugin error toast text.
+      render: text

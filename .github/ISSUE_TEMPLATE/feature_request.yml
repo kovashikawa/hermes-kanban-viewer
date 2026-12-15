@@ -1,0 +1,28 @@
+name: Feature request
+description: A view, filter, or detail the viewer should show.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project is read-only on purpose. Requests to edit, move, comment on, or create tickets from the viewer will be closed; the Hermes Kanban plugin already does that.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to see
+      description: The question about the board you cannot answer today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Which view it belongs in and what it would look like. Sketches welcome.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - Hermes Desktop plugin
+        - Standalone localhost server
+        - Both
