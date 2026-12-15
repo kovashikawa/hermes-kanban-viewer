@@ -1,0 +1,9 @@
+{
+  "name": "kanban-viewer",
+  "label": "Kanban Viewer",
+  "description": "Read-only multi-view viewer for Hermes Kanban boards",
+  "icon": "Eye",
+  "version": "0.1.0",
+  "tab": {"hidden": true},
+  "api": "plugin_api.py"
+}

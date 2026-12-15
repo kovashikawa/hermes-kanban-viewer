@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hermes Kanban · Read-only viewer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/overview" aria-label="Hermes Kanban overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <rect x="3" y="3.5" width="5" height="17" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+            <rect x="10" y="3.5" width="5" height="12" rx="1.2" fill="currentColor"/>
+            <rect x="17" y="3.5" width="4" height="8" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Hermes Kanban</span>
+          <span class="brand-sub">Read-only viewer</span>
+        </span>
+      </a>
+
+      <nav id="nav" class="nav" aria-label="Board views"></nav>
+
+      <div class="sidebar-foot">
+        <div class="conn-line">
+          <span class="conn-dot" id="conn-dot"></span>
+          <span id="conn-text">Connecting…</span>
+        </div>
+        <div class="db-line" id="db-line">Waiting for board…</div>
+        <div class="ro-line">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="5" y="10.5" width="14" height="10" rx="2"/>
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+          </svg>
+          <span>Read only · SQLite <span id="sqlite-version"></span></span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="eyebrow" id="view-eyebrow">BOARD OVERVIEW</div>
+          <h1 id="view-title">Overview</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="update-line" id="update-line" title="Polling the board database every five seconds">
+            <span class="live-dot" id="live-dot"></span>
+            <span id="updated-label">Connecting…</span>
+          </div>
+          <span class="badge-ro">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="5" y="10.5" width="14" height="10" rx="2"/>
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+            </svg>
+            READ ONLY
+          </span>
+        </div>
+      </header>
+
+      <div id="banner" class="banner-slot" aria-live="polite"></div>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="drawer-root"></div>
+  <noscript>
+    <div class="noscript">This viewer needs JavaScript enabled to render the board. The API remains available at <code>/api/snapshot</code>.</div>
+  </noscript>
+  <script src="/static/app.js"></script>
+</body>
+</html>
