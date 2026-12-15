@@ -1,0 +1,28 @@
+name: kanban-viewer
+repo: https://github.com/kovashikawa/hermes-kanban-viewer
+sha: 0d247b80eac63d0c8cc527f233adbcd7f335c833 # re-pin to the final reviewed commit before opening the PR
+subdir: plugin
+description: Read-only Hermes Desktop viewer for Kanban boards, with overview, board, tickets, dependencies, agents, activity, and ticket detail views over a mode=ro SQLite connection.
+maintainer: kovashikawa
+tier: community
+category: desktop
+requires_hermes: ">=1.0.0"
+docs_url: "https://github.com/kovashikawa/hermes-kanban-viewer/tree/0d247b80eac63d0c8cc527f233adbcd7f335c833/plugin#readme"
+version: "0.1.0"
+image: ""
+screenshots:
+  - https://raw.githubusercontent.com/kovashikawa/hermes-kanban-viewer/0d247b80eac63d0c8cc527f233adbcd7f335c833/docs/screenshots/overview.png
+  - https://raw.githubusercontent.com/kovashikawa/hermes-kanban-viewer/0d247b80eac63d0c8cc527f233adbcd7f335c833/docs/screenshots/board.png
+  - https://raw.githubusercontent.com/kovashikawa/hermes-kanban-viewer/0d247b80eac63d0c8cc527f233adbcd7f335c833/docs/screenshots/tickets.png
+  - https://raw.githubusercontent.com/kovashikawa/hermes-kanban-viewer/0d247b80eac63d0c8cc527f233adbcd7f335c833/docs/screenshots/dependencies.png
+  - https://raw.githubusercontent.com/kovashikawa/hermes-kanban-viewer/0d247b80eac63d0c8cc527f233adbcd7f335c833/docs/screenshots/agents.png
+  - https://raw.githubusercontent.com/kovashikawa/hermes-kanban-viewer/0d247b80eac63d0c8cc527f233adbcd7f335c833/docs/screenshots/activity.png
+readme: true
+platforms: []
+title: "Kanban Viewer"
+known_issues: []
+capabilities:
+  provides_tools: []
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []
