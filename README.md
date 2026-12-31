@@ -23,7 +23,7 @@ The install places the package under `$HERMES_HOME/plugins/kanban-viewer/`. Herm
 
 Against a remote gateway, the backend half has to live on the gateway machine and the Desktop half on the machine running Hermes Desktop. [plugin/README.md](plugin/README.md) covers that split, the exact API routes, and the disclosures a reviewer would ask for.
 
-Requires Hermes `>=1.0.0`. The plugin passes `hermes plugins validate` with one expected warning: it imports `hermes_cli.kanban_db` and `hermes_cli.kanban_db_boards` to resolve board paths, which the catalog flags as private core imports.
+Requires Hermes `>=1.1.0` for the Python plugin SDK. Strict validation reports one expected warning: the dashboard imports `hermes_cli.kanban_db` and `hermes_cli.kanban_db_boards` to resolve board paths.
 
 ## Run the standalone server
 
@@ -99,7 +99,7 @@ The screenshots in `docs/screenshots/` were captured from this fixture.
 
 ```bash
 python3 -m unittest discover -s tests -v          # server + engine, stdlib only
-hermes plugins validate plugin                     # the catalog admission gate
+hermes plugins validate plugin --require-sdk       # strict catalog validation
 ```
 
 The plugin API tests need Hermes and FastAPI on the path; see [CONTRIBUTING.md](CONTRIBUTING.md) for the exact command. CI runs the standalone suite on Python 3.9, 3.12, and 3.14, and validates the plugin against a fresh checkout of Hermes core.

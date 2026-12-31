@@ -22,6 +22,8 @@ plugin/
 
 ## Installing
 
+Requires Hermes `>=1.1.0` for the Python plugin SDK.
+
 The backend half must live on each gateway whose board you want to read. The Desktop half lives once on the machine running Hermes Desktop. The page uses `ctx.rest`, so it always calls the gateway of the active connection, whether that is local, SSH, or another server.
 
 ### From GitHub
@@ -92,7 +94,7 @@ The plugin engine tests use only the standard library and a fixture database. To
 ```bash
 PYTHONPATH="$HOME/.hermes/hermes-agent" \
   "$HOME/.hermes/hermes-agent/venv/bin/python" \
-  -m unittest discover -s tests -p test_plugin_api.py -v
+  tests/run_plugin_api_tests.py
 ```
 
 ## License

@@ -17,8 +17,8 @@ Run the three checks CI runs:
 # 1. Standalone server and engine tests (stdlib only, Python 3.9+)
 python3 -m unittest discover -s tests -v
 
-# 2. Catalog validation, the same gate NousResearch runs at admission
-hermes plugins validate plugin
+# 2. Strict catalog validation
+hermes plugins validate plugin --require-sdk
 
 # 3. Desktop half parses as ESM
 cp plugin/desktop/plugin.js "$TMPDIR/plugin.mjs" && node --check "$TMPDIR/plugin.mjs"
@@ -29,8 +29,10 @@ If you have a Hermes checkout, also run the API tests against it:
 ```bash
 PYTHONPATH="$HOME/.hermes/hermes-agent" \
   "$HOME/.hermes/hermes-agent/venv/bin/python" \
-  -m unittest discover -s tests -p test_plugin_api.py -v
+  tests/run_plugin_api_tests.py
 ```
+
+The required API runner fails if it discovers no tests or any are skipped. The standalone suite still skips API tests when Hermes or FastAPI is absent.
 
 `hermes plugins validate` prints one warning about private core imports. That warning is expected and documented; any other warning or failure needs fixing.
 

@@ -10,7 +10,6 @@ The product lives in two halves shipped from this one folder:
 There are no agent tools, hooks, middleware, or commands to register here.
 """
 
+from hermes_sdk import Plugin
 
-def register(ctx):
-    """Nothing to register on the agent side."""
-    return None
+plugin = Plugin()

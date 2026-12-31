@@ -5,7 +5,7 @@ These tests require Hermes and FastAPI, so they are skipped when the test
 suite runs under a bare standard-library interpreter. Run them with the
 Hermes interpreter from the hermes-agent checkout, for example:
 
-    ~/.hermes/hermes-agent/venv/bin/python -m unittest discover -s tests -p test_plugin_api.py -v
+    ~/.hermes/hermes-agent/venv/bin/python tests/run_plugin_api_tests.py
 """
 
 from __future__ import annotations
@@ -22,19 +22,22 @@ ROOT = Path(__file__).resolve().parents[1]
 TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS))
 
+import fixture  # noqa: E402
+
 try:
-    import fixture  # noqa: E402
     from fastapi import FastAPI  # noqa: E402
     from fastapi.testclient import TestClient  # noqa: E402
     from hermes_cli import kanban_db  # noqa: E402
-
+except ModuleNotFoundError as exc:  # optional in the standalone suite
+    if exc.name not in {"fastapi", "hermes_cli"}:
+        raise
+    _AVAILABLE = False
+else:
     _API_PATH = ROOT / "plugin" / "dashboard" / "plugin_api.py"
     _spec = importlib.util.spec_from_file_location("kanban_viewer_plugin_api_test", str(_API_PATH))
     _api = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_api)
     _AVAILABLE = True
-except Exception:  # pragma: no cover - optional dependency environment
-    _AVAILABLE = False
 
 
 @unittest.skipUnless(_AVAILABLE, "Hermes and FastAPI are required for plugin API tests")

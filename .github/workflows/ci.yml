@@ -2,7 +2,7 @@ name: ci
 
 # Two independent gates:
 #   standalone  - the stdlib server and engine tests, across the Python range the README promises.
-#   plugin      - the same `hermes plugins validate` the NousResearch catalog runs at admission,
+#   plugin      - strict Python SDK validation for catalog admission,
 #                 plus the FastAPI route tests against current Hermes core and an ESM parse of plugin.js.
 # Both are read-only: no secrets, contents: read, no publishing steps.
 on:
@@ -64,13 +64,13 @@ jobs:
         env:
           HERMES_HOME: ${{ runner.temp }}/hermes-home
           PYTHONPATH: ${{ github.workspace }}/hermes-agent
-        run: python -m hermes_cli.main plugins validate viewer/plugin
+        run: python -m hermes_cli.main plugins validate viewer/plugin --require-sdk
       - name: Plugin API tests
         working-directory: viewer
         env:
           HERMES_HOME: ${{ runner.temp }}/hermes-home
           PYTHONPATH: ${{ github.workspace }}/hermes-agent
-        run: python -m unittest discover -s tests -p test_plugin_api.py -v
+        run: python tests/run_plugin_api_tests.py
       - name: Desktop half parses as ESM
         run: |
           cp viewer/plugin/desktop/plugin.js "$RUNNER_TEMP/plugin.mjs"
