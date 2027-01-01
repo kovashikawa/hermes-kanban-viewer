@@ -3,7 +3,7 @@
   "label": "Kanban Viewer",
   "description": "Read-only multi-view viewer for Hermes Kanban boards",
   "icon": "Kanban",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tab": {"hidden": true},
   "api": "plugin_api.py"
 }

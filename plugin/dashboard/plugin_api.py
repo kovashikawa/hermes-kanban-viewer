@@ -19,7 +19,7 @@ from fastapi import APIRouter, HTTPException, Query
 from hermes_cli import kanban_db
 from hermes_cli import kanban_db_boards
 
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.1.1"
 _SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
 router = APIRouter()

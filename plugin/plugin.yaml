@@ -1,5 +1,5 @@
 name: kanban-viewer
-version: "0.1.0"
+version: "0.1.1"
 description: "Read-only multi-view viewer for Hermes Kanban boards: overview, board, tickets, dependencies, agents, activity, and ticket detail over a strictly read-only SQLite connection."
 author: "Rafael Kovashikawa"
 manifest_version: 2
